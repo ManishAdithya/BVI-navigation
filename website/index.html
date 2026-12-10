@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeyondVision · See the street. Hear the way.</title>
+  <meta name="description" content="BeyondVision is a context-aware navigation assistant for blind and visually impaired people: YOLO26 detection, visual SLAM, hazard memory across walks and 3D HRTF audio cues.">
+  <meta property="og:title" content="BeyondVision · See the street. Hear the way.">
+  <meta property="og:description" content="Real-time obstacle detection, memory across walks and spatial audio for blind and visually impaired people.">
+  <meta property="og:image" content="/assets/img/f_7_6.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#06090e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300e5ff'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2300e5ff' stroke-width='3' opacity='.7'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%2300e5ff' stroke-width='2' opacity='.35'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="BeyondVision home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>BEYOND<b>VISION</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#demo">Demo</a>
+      <a href="#hear">Hear it</a>
+      <a href="#how">How it works</a>
+      <a href="#memory">Memory</a>
+      <a href="#results">Results</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-bg" src="assets/hero-loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <canvas class="sonar" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Context-aware navigation for blind and visually impaired people</p>
+        <h1 id="hero-title" class="scramble" data-text="See the street. Hear the way.">See the street. Hear the way.</h1>
+        <p class="lead">BeyondVision watches the walk through a chest-mounted phone, finds the hazards, remembers them across journeys, and tells you where they are with sound that comes from their direction.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#demo">▶&nbsp; Watch the demo</a>
+          <a class="btn btn-ghost" href="#hear"><span class="hp" aria-hidden="true"></span> Hear it yourself</a>
+        </div>
+        <ul class="ticker" aria-label="Key facts">
+          <li><b>23</b> obstacle classes</li>
+          <li><b>3D</b> HRTF audio</li>
+          <li><b>14-day</b> hazard memory</li>
+          <li><b>217</b> automated tests</li>
+        </ul>
+      </div>
+      <a class="scroll-cue" href="#demo" aria-label="Scroll to the demo"><span></span></a>
+    </section>
+
+    <!-- ============================== DEMO VIDEO -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">00</span>
+          <h2 id="demo-title">The demo</h2>
+          <p>1 minute 48 seconds, built from the real pipeline's output. Headphones on: the beeps are the system's actual spatial cues.</p>
+        </header>
+        <div class="player reveal">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <video controls preload="metadata" poster="assets/img/f_7_6.jpg" src="assets/beyondvision-demo.mp4">
+            Your browser can't play this video. <a href="assets/beyondvision-demo.mp4">Download it</a>.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HEAR IT -->
+    <section class="section hear" id="hear" aria-labelledby="hear-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">01</span>
+          <h2 id="hear-title">Hear it yourself</h2>
+          <p>Put on headphones and pick a direction. These are the real cues the system renders through the MIT KEMAR head-related transfer function, so each one sounds like it comes from that direction.</p>
+        </header>
+
+        <div class="hear-grid">
+          <div class="radar-wrap reveal">
+            <svg class="radar" viewBox="-260 -260 520 520" role="group" aria-label="Choose a direction to play a cue from">
+              <defs>
+                <radialGradient id="headGrad" cx="50%" cy="40%">
+                  <stop offset="0%" stop-color="#2a3a4a"/><stop offset="100%" stop-color="#121a24"/>
+                </radialGradient>
+              </defs>
+              <circle r="220" class="ring"/>
+              <circle r="150" class="ring faint"/>
+              <g class="ticks"></g>
+              <g class="waves"></g>
+              <g class="head" aria-hidden="true">
+                <ellipse cx="-50" cy="0" rx="8" ry="17" class="ear left"/>
+                <ellipse cx="50" cy="0" rx="8" ry="17" class="ear right"/>
+                <circle r="46" fill="url(#headGrad)" class="skull"/>
+                <path d="M -10 -44 L 0 -62 L 10 -44 Z" class="nose"/>
+              </g>
+              <text y="-236" class="lbl">AHEAD 0°</text>
+              <text x="-236" y="5" class="lbl" text-anchor="end">LEFT</text>
+              <text x="236" y="5" class="lbl" text-anchor="start">RIGHT</text>
+              <g class="sources"></g>
+            </svg>
+            <p class="hint" id="hear-status" role="status" aria-live="polite">Pick a cue type, then a direction.</p>
+          </div>
+
+          <div class="hear-side reveal">
+            <div class="cue-types" role="radiogroup" aria-label="Cue type">
+              <button class="cue-type active" role="radio" aria-checked="true" data-kind="urgent">
+                <span class="sw urgent" aria-hidden="true"></span>
+                <span><b>Urgent</b><small>where the danger is · 700 + 1050 Hz · loudest</small></span>
+              </button>
+              <button class="cue-type" role="radio" aria-checked="false" data-kind="path">
+                <span class="sw path" aria-hidden="true"></span>
+                <span><b>Path</b><small>where to walk · 420 + 620 Hz · softer</small></span>
+              </button>
+              <button class="cue-type" role="radio" aria-checked="false" data-kind="memory">
+                <span class="sw memory" aria-hidden="true"></span>
+                <span><b>Memory</b><small>a remembered hazard ahead · two soft pips</small></span>
+              </button>
+            </div>
+            <div class="walk-demo">
+              <button class="btn btn-primary" id="play-walk">▶&nbsp; Play a 6-second walk</button>
+              <p class="small">A memory cue from ahead-left, then path guidance to the left, then an urgent warning on the right.</p>
+            </div>
+            <div class="priority">
+              <p class="mono label">Priority</p>
+              <div class="bar urgent" style="--w:100%"><span>URGENT</span></div>
+              <div class="bar path" style="--w:74%"><span>PATH</span></div>
+              <div class="bar memory" style="--w:48%"><span>MEMORY</span></div>
+              <p class="small">A lower cue never interrupts a higher one.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW IT WORKS -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">02</span>
+          <h2 id="how-title">From pixels to a sound you can follow</h2>
+          <p>Every frame goes through the same eight stages. When something is dangerous, it skips the queue.</p>
+        </header>
+        <ol class="pipeline">
+          <li class="reveal"><span class="step">01</span><h3>Camera</h3><p>Chest-mounted Android phone streaming MJPEG.</p></li>
+          <li class="reveal"><span class="step">02</span><h3>YOLO26</h3><p>Custom detector, 23 obstacle classes, with tracking.</p></li>
+          <li class="reveal"><span class="step">03</span><h3>Distance + direction</h3><p>Monocular estimate; ground-level hazards measured from the box's bottom edge.</p></li>
+          <li class="reveal"><span class="step">04</span><h3>World frame</h3><p>Visual SLAM with loop closure, or phone heading and step counting.</p></li>
+          <li class="reveal"><span class="step">05</span><h3>Hazard memory</h3><p>SQLite memory with class-aware decay across walks.</p></li>
+          <li class="reveal"><span class="step">06</span><h3>Path planner</h3><p>Five candidate lanes scored on clearance and time to collision.</p></li>
+          <li class="reveal"><span class="step">07</span><h3>Acoustic attention</h3><p>Only the top-k hazards are sonified, so you're never flooded.</p></li>
+          <li class="reveal"><span class="step">08</span><h3>HRTF audio</h3><p>3D cues through wired earphones, with no Bluetooth lag.</p></li>
+        </ol>
+        <div class="bypass reveal">
+          <span class="pill red">Urgent bypass</span>
+          <p>A close obstacle, an imminent collision or a high-risk object straight ahead goes directly to the audio layer, ahead of everything else.</p>
+        </div>
+
+        <div class="split reveal">
+          <div class="media">
+            <video src="assets/triage-loop.mp4" autoplay muted loop playsinline aria-label="Footage of a person walking toward the camera, with the detection box, distance, time to collision and recommended walking lane overlaid"></video>
+          </div>
+          <div class="copy">
+            <h3>Triage, not alarm spam</h3>
+            <p>A path obstacle isn't automatically urgent. Each detection gets a severity score from distance, alignment, motion and time to collision. Ground-level hazards a cane can miss, such as potholes, stairs, curbs and drains, get a bonus so they reach urgent sooner.</p>
+            <ul class="facts">
+              <li><b>Imminent collision</b> when time to collision drops below 1.5 s</li>
+              <li><b>Five lanes</b> checked every frame, from left to right</li>
+              <li><b>Current frame only:</b> memory never blocks a path</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MEMORY -->
+    <section class="section alt" id="memory" aria-labelledby="mem-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">03</span>
+          <h2 id="mem-title">It remembers the street, and forgets what's gone</h2>
+          <p>The core research idea: a hazard map that persists across walks, fades the way the real world does, and cleans itself up.</p>
+        </header>
+        <div class="cards3">
+          <article class="card reveal">
+            <span class="pill amber">Class-aware decay</span>
+            <h3>Things fade at their own pace</h3>
+            <table class="decay">
+              <caption class="sr">Memory half-life by hazard class</caption>
+              <tr><th scope="row">Dynamic</th><td>person, bicycle, car</td><td class="mono">10 s</td></tr>
+              <tr><th scope="row">Temporary</th><td>cone, barrier</td><td class="mono">2 h</td></tr>
+              <tr><th scope="row">Permanent</th><td>pothole, stairs, curb, pole</td><td class="mono">14 days</td></tr>
+            </table>
+            <p class="small">Seen on several walks? The half-life grows up to 3×.</p>
+          </article>
+          <article class="card reveal">
+            <span class="pill red">Evidence-based forgetting</span>
+            <h3>Gone means gone</h3>
+            <p>If the camera has a clear view of where a remembered hazard should be and doesn't see it four times, it's forgotten. A person standing in the way doesn't count as a miss.</p>
+            <div class="misses" aria-hidden="true"><i></i><i></i><i></i><i></i><span>FORGOTTEN</span></div>
+          </article>
+          <article class="card reveal">
+            <span class="pill amber">Memory early warning</span>
+            <h3>A heads-up before the camera alert</h3>
+            <p>A remembered pothole 6 m ahead that the camera hasn't flagged yet gets a soft two-pip cue from its direction:</p>
+            <p class="console">MEMORY CUE | pothole ahead-left 4.2 m | seen in 2 earlier walks, last 2 days ago</p>
+          </article>
+        </div>
+        <figure class="wide reveal">
+          <img src="assets/img/f_75_0.jpg" alt="Animated map of an 80 metre campus loop. Hazards are remembered on day 0, temporary ones fade by day 2, and a memory cue fires before the walker reaches a pothole." loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== RESULTS -->
+    <section class="section" id="results" aria-labelledby="res-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">04</span>
+          <h2 id="res-title">Does it work?</h2>
+          <p>Simulated 80 m campus loop, 3 walks over 9 days, 5 seeded runs, using the real memory, planner and attention code.</p>
+        </header>
+        <div class="stats">
+          <div class="stat reveal"><p class="big"><span class="count" data-to="48.9" data-dec="1">0</span>%</p><p>of hazards got a memory cue <b>before the camera's alert</b> on walk 2, 3.4–4.1 s earlier. Without memory: 0%.</p></div>
+          <div class="stat reveal"><p class="big green">−<span class="count" data-to="72">0</span>%</p><p>false hazards left in memory with evidence-based forgetting (24.2 → 6.8).</p></div>
+          <div class="stat reveal"><p class="big">1.6 → <span class="green">0</span></p><p>removed objects still remembered. Real objects wrongly forgotten: 0.</p></div>
+          <div class="stat reveal"><p class="big"><span class="count" data-to="217">0</span></p><p>automated tests pass, all hardware-free, in about 25 seconds.</p></div>
+        </div>
+        <p class="note reveal">Honest note: these numbers come from a simulation, not a user study. Live two-walk tests with users are the next step.</p>
+      </div>
+    </section>
+
+    <!-- ============================== RIG -->
+    <section class="section alt" id="rig" aria-labelledby="rig-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">05</span>
+          <h2 id="rig-title">The rig</h2>
+          <p>Everything a walk needs, and nothing that adds latency.</p>
+        </header>
+        <div class="rig">
+          <article class="dev reveal"><h3>Android phone</h3><p>Chest-mounted camera. IP Webcam for video, SensorServer for heading and steps.</p></article>
+          <article class="dev reveal"><h3>ESP32 + HC-SR04</h3><p>Ultrasonic range, 2–400 cm, about 15 readings a second over USB serial. Feels what the camera can't see, like glass.</p></article>
+          <article class="dev reveal"><h3>Laptop · RTX 3050</h3><p>Runs the Python pipeline: YOLO26 on CUDA, SLAM, memory and planner.</p></article>
+          <article class="dev reveal"><h3>Wired earphones</h3><p>Spatial cues with no Bluetooth delay, which saves 100–250 ms.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TEAM -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="num">06</span>
+          <h2 id="team-title">The team</h2>
+        </header>
+        <ul class="people reveal">
+          <li><span class="av" aria-hidden="true">MA</span>Manish Adithya</li>
+          <li><span class="av" aria-hidden="true">AD</span>Anushka Das</li>
+          <li><span class="av" aria-hidden="true">V</span>Varshenee</li>
+          <li><span class="av" aria-hidden="true">A</span>Anabha</li>
+        </ul>
+        <div class="cta center reveal">
+          <a class="btn btn-primary" href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">View the code on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><b>BEYOND</b>VISION · See the street. Hear the way.</p>
+    <p class="mono">YOLO26 · VISUAL SLAM · CROSS-WALK MEMORY · HRTF AUDIO</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
