@@ -35,9 +35,7 @@
     </div>
   </div>
 
-  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em></em></span></div>
   <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <!-- ================================================================ NAV -->
   <header class="nav">
@@ -60,7 +58,7 @@
       <a href="#team">Team</a>
       <span class="nav-ink" aria-hidden="true"></span>
     </nav>
-    <a class="btn btn-sm btn-line magnetic" href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">
+    <a class="btn btn-sm btn-line" href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       <span>Source</span>
     </a>
@@ -80,8 +78,8 @@
         </h1>
         <p class="hero-lead">BeyondVision watches the walk through a chest-mounted phone, spots the hazards, remembers them across journeys, and tells you where they are with sound that comes from their direction.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid magnetic" href="#film"><span class="play-ico" aria-hidden="true"></span>Watch the film</a>
-          <a class="btn btn-line magnetic" href="#hear"><span class="hp-ico" aria-hidden="true"></span>Hear it yourself</a>
+          <a class="btn btn-solid" href="#film"><span class="play-ico" aria-hidden="true"></span>Watch the film</a>
+          <a class="btn btn-line" href="#hear"><span class="hp-ico" aria-hidden="true"></span>Hear it yourself</a>
         </div>
       </div>
 
@@ -101,26 +99,25 @@
         <li><b data-count="14">14</b><span>day memory half-life</span></li>
         <li><b data-count="217">217</b><span>automated tests</span></li>
       </ul>
-      <a class="scroll-hint" href="#manifesto" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+      <a class="scroll-hint" href="#why" aria-label="Scroll down"><span>Scroll</span><i></i></a>
     </section>
 
-    <!-- ================================================================ MARQUEE -->
-    <div class="marquee" aria-label="Obstacle classes the detector knows">
-      <div class="marquee-track">
-        <ul class="marquee-list">
-          <li>Person</li><li class="o">Pothole</li><li>Bicycle</li><li class="o">Stairs</li><li>Car</li><li class="o">Curb</li><li>Pole</li><li class="o">Drain</li><li>Bus</li><li class="o">Barrier</li><li>Tree</li><li class="o">Reflective cone</li><li>Dog</li><li class="o">Autorickshaw</li><li>Truck</li><li class="o">Fire hydrant</li><li>Motorbike</li><li class="o">Warning column</li><li>Tricycle</li><li class="o">Spherical roadblock</li><li>Ashcan</li><li class="o">Stop sign</li><li>Animal</li>
-        </ul>
-        <ul class="marquee-list" aria-hidden="true">
-          <li>Person</li><li class="o">Pothole</li><li>Bicycle</li><li class="o">Stairs</li><li>Car</li><li class="o">Curb</li><li>Pole</li><li class="o">Drain</li><li>Bus</li><li class="o">Barrier</li><li>Tree</li><li class="o">Reflective cone</li><li>Dog</li><li class="o">Autorickshaw</li><li>Truck</li><li class="o">Fire hydrant</li><li>Motorbike</li><li class="o">Warning column</li><li>Tricycle</li><li class="o">Spherical roadblock</li><li>Ashcan</li><li class="o">Stop sign</li><li>Animal</li>
-        </ul>
-      </div>
-    </div>
 
-    <!-- ================================================================ MANIFESTO -->
-    <section class="manifesto" id="manifesto" aria-label="Why BeyondVision">
+    <!-- ================================================================ WHY -->
+    <section class="section why" id="why" aria-labelledby="why-title">
       <div class="wrap">
-        <p class="kicker">Why we built it</p>
-        <p class="manifesto-text" data-words>A white cane feels about a metre ahead. It can't tell a parked bicycle from a moving one, and it can't remember the pothole from yesterday. BeyondVision looks up to eight metres ahead, judges what's actually dangerous, remembers the street between walks, and speaks from the direction of each hazard.</p>
+        <header class="sec-head">
+          <p class="sec-num">01 / Why</p>
+          <h2 id="why-title" class="focus">Beyond the cane.</h2>
+          <p class="sec-sub">BeyondVision works alongside a white cane, not instead of it. It adds what a cane can't give you.</p>
+        </header>
+        <div class="cmp" role="table" aria-label="White cane compared with BeyondVision">
+          <div class="cmp-row cmp-head" role="row"><span role="columnheader"></span><span role="columnheader">White cane</span><span role="columnheader">With BeyondVision</span></div>
+          <div class="cmp-row" role="row"><span role="rowheader">Reach</span><span role="cell">About 1 m</span><span role="cell"><b>Up to 8 m</b> ahead</span></div>
+          <div class="cmp-row" role="row"><span role="rowheader">Knows what it is</span><span role="cell">Only by touch</span><span role="cell"><b>23</b> obstacle types</span></div>
+          <div class="cmp-row" role="row"><span role="rowheader">Remembers the route</span><span role="cell">No</span><span role="cell"><b>Across walks</b>, for weeks</span></div>
+          <div class="cmp-row" role="row"><span role="rowheader">Tells you where</span><span role="cell">Where it touches</span><span role="cell"><b>3D sound</b> from the hazard's direction</span></div>
+        </div>
       </div>
     </section>
 
@@ -128,11 +125,11 @@
     <section class="section film" id="film" aria-labelledby="film-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">01 / Film</p>
-          <h2 id="film-title" class="split">The demo, in 108 seconds.</h2>
-          <p class="sec-sub">Built from the real pipeline's output. Wear headphones: the beeps are the system's actual spatial cues.</p>
+          <p class="sec-num">02 / Film</p>
+          <h2 id="film-title" class="focus">Watch it guide a real walk.</h2>
+          <p class="sec-sub">Real street footage run through the full pipeline. Wear headphones: the beeps are the actual spatial cues it plays.</p>
         </header>
-        <div class="film-frame tilt" data-cursor="Play">
+        <div class="film-frame">
           <span class="fc tl"></span><span class="fc tr"></span><span class="fc bl"></span><span class="fc br"></span>
           <div class="film-bar" aria-hidden="true"><span><i class="rec"></i>REC · BEYONDVISION_DEMO.MP4</span><span>1920×1080 · 30 FPS · 01:48</span></div>
           <video id="film-video" preload="metadata" poster="assets/story/perception.jpg" src="assets/beyondvision-demo.mp4" playsinline>
@@ -147,8 +144,8 @@
     <section class="story" id="how" aria-labelledby="how-title">
       <div class="wrap story-head">
         <header class="sec-head">
-          <p class="sec-num">02 / How it works</p>
-          <h2 id="how-title" class="split">From pixels to a sound you can follow.</h2>
+          <p class="sec-num">03 / How it works</p>
+          <h2 id="how-title" class="focus">From pixels to a sound you can follow.</h2>
           <p class="sec-sub">Every frame takes the same five steps. When something is dangerous, it skips the queue.</p>
         </header>
       </div>
@@ -207,8 +204,8 @@
     <section class="section hear" id="hear" aria-labelledby="hear-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">03 / Hear it</p>
-          <h2 id="hear-title" class="split">Put on headphones. Pick a direction.</h2>
+          <p class="sec-num">04 / Hear it</p>
+          <h2 id="hear-title" class="focus">Put on headphones. Pick a direction.</h2>
           <p class="sec-sub">These are the real cues, rendered through the MIT KEMAR head-related transfer function. Each one should sound like it comes from where you clicked.</p>
         </header>
 
@@ -257,7 +254,7 @@
                 <span class="cue-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               </button>
             </div>
-            <button class="btn btn-solid magnetic walk-btn" id="play-walk" type="button"><span class="play-ico" aria-hidden="true"></span>Play a 6-second walk</button>
+            <button class="btn btn-solid walk-btn" id="play-walk" type="button"><span class="play-ico" aria-hidden="true"></span>Play a 6-second walk</button>
             <p class="small">A remembered pothole slightly left, then guidance to walk ahead-left, then an urgent warning on the right.</p>
             <div class="priority">
               <p class="mono-k">Priority: a lower cue never interrupts a higher one</p>
@@ -274,8 +271,8 @@
     <section class="section memory" id="memory" aria-labelledby="mem-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">04 / Memory</p>
-          <h2 id="mem-title" class="split">It remembers the street, and forgets what's gone.</h2>
+          <p class="sec-num">05 / Memory</p>
+          <h2 id="mem-title" class="focus">It remembers the street, and forgets what's gone.</h2>
           <p class="sec-sub">The core research idea: a map of hazards that lasts between walks and fades at the pace the real world changes. Drag the slider to see how it works.</p>
         </header>
 
@@ -343,8 +340,8 @@
     <section class="section results" id="results" aria-labelledby="res-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">05 / Results</p>
-          <h2 id="res-title" class="split">Does it work? We measured it.</h2>
+          <p class="sec-num">06 / Results</p>
+          <h2 id="res-title" class="focus">Does it work? We measured it.</h2>
           <p class="sec-sub">A simulated 80 m campus loop walked 3 times over 9 days, 5 seeded runs, using the real memory, planner and attention code. Four variants, from no memory to the full system.</p>
         </header>
 
@@ -383,18 +380,11 @@
     <section class="section rig" id="rig" aria-labelledby="rig-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">06 / The rig</p>
-          <h2 id="rig-title" class="split">Off-the-shelf parts. No added lag.</h2>
+          <p class="sec-num">07 / The rig</p>
+          <h2 id="rig-title" class="focus">Off-the-shelf parts. No added lag.</h2>
         </header>
         <div class="rig-map">
-          <svg class="rig-lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-            <path id="rl1" d="M250 110 H 500"/>
-            <path id="rl2" d="M250 310 H 380 V 230 H 500"/>
-            <path id="rl3" d="M750 210 H 860"/>
-            <circle r="5" class="pkt"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#rl1"/></animateMotion></circle>
-            <circle r="5" class="pkt v"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#rl2"/></animateMotion></circle>
-            <circle r="5" class="pkt a"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#rl3"/></animateMotion></circle>
-          </svg>
+          <svg class="rig-lines" aria-hidden="true"></svg>
           <article class="dev d-phone spot"><p class="dv-k">Wi-Fi hotspot</p><h3>Android phone</h3><p>Chest-mounted camera. Video, heading and steps.</p></article>
           <article class="dev d-esp spot"><p class="dv-k v">USB serial · 115200</p><h3>ESP32 + HC-SR04</h3><p>Ultrasonic range, 2–400 cm, about 15 readings a second.</p></article>
           <article class="dev d-laptop spot"><p class="dv-k">Python · CUDA</p><h3>Laptop · RTX 3050</h3><p>YOLO26, SLAM, memory, planner and audio.</p></article>
@@ -407,22 +397,22 @@
     <section class="section team" id="team" aria-labelledby="team-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">07 / Team</p>
-          <h2 id="team-title" class="split">The people behind it.</h2>
+          <p class="sec-num">08 / Team</p>
+          <h2 id="team-title" class="focus">The team.</h2>
         </header>
-        <ul class="people">
-          <li class="person spot"><span class="av" aria-hidden="true">MA</span><b>Manish Adithya</b></li>
-          <li class="person spot"><span class="av" aria-hidden="true">AD</span><b>Anushka Das</b></li>
-          <li class="person spot"><span class="av" aria-hidden="true">V</span><b>Varshenee</b></li>
-          <li class="person spot"><span class="av" aria-hidden="true">A</span><b>Anabha</b></li>
-        </ul>
+        <ol class="credits">
+          <li class="credit"><span class="cr-n">01</span><b>Manish Adithya</b></li>
+          <li class="credit"><span class="cr-n">02</span><b>Anushka Das</b></li>
+          <li class="credit"><span class="cr-n">03</span><b>Varshenee</b></li>
+          <li class="credit"><span class="cr-n">04</span><b>Anabha</b></li>
+        </ol>
       </div>
       <div class="cta-band">
         <div class="wrap cta-inner">
           <p class="cta-big">Built for the people who walk the street without seeing it.</p>
           <div class="cta-row">
-            <a class="btn btn-solid magnetic" href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">Explore the code</a>
-            <a class="btn btn-line magnetic" href="#film">Watch the film again</a>
+            <a class="btn btn-solid" href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">Explore the code</a>
+            <a class="btn btn-line" href="#film">Watch the film again</a>
           </div>
         </div>
       </div>
@@ -444,7 +434,7 @@
       <p class="foot-tag">See the street. Hear the way.</p>
       <p class="foot-stack">YOLO26 · Visual SLAM · Cross-walk memory · HRTF audio</p>
     </div>
-    <p class="foot-giant" aria-hidden="true">BeyondVision</p>
+    <div class="wrap foot-bottom"><p>© 2026 BeyondVision team</p><a href="https://github.com/ManishAdithya/BVI-navigation" target="_blank" rel="noopener">GitHub</a></div>
   </footer>
 
   <script src="main.js"></script>

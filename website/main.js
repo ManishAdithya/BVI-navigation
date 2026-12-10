@@ -11,24 +11,6 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const body = document.body;
 
-  /* ------------------------------------------------------------ text splitting */
-  $$(".split").forEach((el) => {
-    const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", el.textContent.trim());
-    el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(" ");
-  });
-
-  const manifesto = $(".manifesto-text");
-  const HL = new Set(["BeyondVision", "eight", "metres", "remembers", "speaks", "direction"]);
-  if (manifesto) {
-    const words = manifesto.textContent.trim().split(/\s+/);
-    manifesto.setAttribute("aria-label", manifesto.textContent.trim());
-    manifesto.innerHTML = words.map((w) => {
-      const bare = w.replace(/[^A-Za-z]/g, "");
-      return `<span class="mw${HL.has(bare) ? " hl" : ""}" aria-hidden="true">${w}</span>`;
-    }).join(" ");
-  }
-
   /* ------------------------------------------------------------ preloader */
   const loader = $(".loader");
   const start = performance.now();
@@ -66,7 +48,7 @@
 
   /* ------------------------------------------------------------ reveal on scroll */
   const auto = [".film-frame", ".radar-card", ".cue-types", ".walk-btn", ".hear-side > .small", ".priority", ".lab",
-    ".mcard", ".bstat", ".chart", ".honest", ".dev", ".person", ".cta-big", ".cta-row", ".kicker"];
+    ".mcard", ".bstat", ".chart", ".honest", ".dev", ".cmp-row", ".credit", ".cta-big", ".cta-row"];
   auto.forEach((sel) => $$(sel).forEach((el) => el.classList.add("rv")));
   $$(".rv").forEach((el) => {
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("rv"));
@@ -89,11 +71,15 @@
       if (!en.isIntersecting) return;
       const el = en.target;
       el.classList.add("in");
+      if (el.classList.contains("rv")) {
+        const d = parseFloat(getComputedStyle(el).getPropertyValue("--rd")) || 0;
+        setTimeout(() => el.classList.add("settled"), reduce ? 0 : d + 1150);
+      }
       $$("[data-count]", el).forEach(countUp);
       io.unobserve(el);
     });
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-  $$(".rv, .sec-head, .split, .chart").forEach((el) => io.observe(el));
+  $$(".rv, .sec-head, .focus, .chart").forEach((el) => io.observe(el));
   // hero metrics count once the loader is gone
   const heroCounts = () => $$(".hero-metrics [data-count]").forEach(countUp);
   if (body.classList.contains("ready")) heroCounts();
@@ -102,7 +88,6 @@
 
   /* ------------------------------------------------------------ scroll: progress, nav, manifesto */
   const nav = $(".nav"), prog = $(".progress");
-  const mwords = $$(".mw");
   let lastY = window.scrollY;
   const onScroll = () => {
     const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
@@ -111,12 +96,6 @@
     nav.classList.toggle("hide", y > innerHeight * 0.9 && y > lastY + 2);
     if (y < lastY - 2) nav.classList.remove("hide");
     lastY = y;
-    if (manifesto && mwords.length) {
-      const r = manifesto.getBoundingClientRect();
-      const p = clamp((innerHeight * 0.9 - r.top) / (r.height * 0.9 + innerHeight * 0.2), 0, 1);
-      const n = Math.round(p * mwords.length);
-      mwords.forEach((w, i) => w.classList.toggle("lit", i < n));
-    }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
@@ -140,65 +119,7 @@
       moveInk(hit);
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["top", "film", "how", "hear", "memory", "results", "rig", "team"].forEach((id) => { const s = document.getElementById(id); if (s) secObs.observe(s); });
-
-  /* ------------------------------------------------------------ cursor, magnetic, spotlight, tilt */
-  if (finePointer && !reduce) {
-    body.classList.add("has-cursor");
-    const cur = $(".cursor"), dot = $(".cursor-dot"), ring = $(".cursor-ring"), label = $(".cursor-ring em");
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    window.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    const loop = () => {
-      rx = lerp(rx, mx, 0.18); ry = lerp(ry, my, 0.18);
-      dot.style.transform = `translate(${mx}px, ${my}px)`;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-    document.addEventListener("pointerover", (e) => {
-      const lab = e.target.closest("[data-cursor]");
-      const film = e.target.closest(".film-frame");
-      if (lab && !(film && film.classList.contains("playing"))) {
-        label.textContent = lab.dataset.cursor; cur.classList.add("label"); cur.classList.remove("hover"); return;
-      }
-      cur.classList.remove("label");
-      cur.classList.toggle("hover", !!e.target.closest("a, button, input, [role='button'], .src"));
-    });
-    document.addEventListener("pointerleave", () => cur.style.opacity = 0);
-    document.addEventListener("pointerenter", () => cur.style.opacity = 1);
-
-    $$(".magnetic").forEach((b) => {
-      b.addEventListener("pointermove", (e) => {
-        const r = b.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.transform = `translate(${dx * 0.22}px, ${dy * 0.32}px)`;
-      });
-      b.addEventListener("pointerleave", () => {
-        b.style.transition = "transform .6s cubic-bezier(.2,.8,.2,1)";
-        b.style.transform = "";
-        setTimeout(() => (b.style.transition = ""), 600);
-      });
-    });
-
-    const film = $(".film-frame");
-    if (film) {
-      film.addEventListener("pointermove", (e) => {
-        if (film.classList.contains("playing")) return;
-        const r = film.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        film.style.setProperty("--ry", `${px * 6}deg`);
-        film.style.setProperty("--rx", `${-py * 5}deg`);
-      });
-      film.addEventListener("pointerleave", () => { film.style.setProperty("--rx", "0deg"); film.style.setProperty("--ry", "0deg"); });
-    }
-  }
-  document.addEventListener("pointermove", (e) => {
-    const s = e.target.closest && e.target.closest(".spot");
-    if (!s) return;
-    const r = s.getBoundingClientRect();
-    s.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    s.style.setProperty("--my", `${e.clientY - r.top}px`);
-  }, { passive: true });
+  ["top", "why", "film", "how", "hear", "memory", "results", "rig", "team"].forEach((id) => { const s = document.getElementById(id); if (s) secObs.observe(s); });
 
   /* ------------------------------------------------------------ film */
   const filmFrame = $(".film-frame"), video = $("#film-video"), playBtn = $(".film-play");
@@ -206,7 +127,6 @@
     const startFilm = () => {
       video.controls = true;
       filmFrame.classList.add("playing");
-      filmFrame.style.setProperty("--rx", "0deg"); filmFrame.style.setProperty("--ry", "0deg");
       video.play().catch(() => {});
     };
     playBtn.addEventListener("click", startFilm);
@@ -225,6 +145,8 @@
     imgs.forEach((im) => im.classList.remove("was"));
     if (prev) { prev.classList.remove("is-active"); prev.classList.add("was"); }
     imgs[i].classList.add("is-active");
+    const scan = $(".sv-scan");
+    if (scan && !reduce) { scan.classList.remove("go"); void scan.offsetWidth; scan.classList.add("go"); }
     activeStep = i;
     rail.style.setProperty("--p", ((i + 1) / steps.length).toFixed(3));
     capNum.textContent = String(i + 1).padStart(2, "0");
@@ -396,9 +318,9 @@
       ctx.font = '600 11px "JetBrains Mono", Consolas, monospace';
       [...objs].sort((a, b) => b.z - a.z).forEach((o) => {
         const base = proj(o.x, 0, o.z);
-        if (!base || base[3] > 40 || o.z < 1.9) return;
+        if (!base || base[3] > 40 || o.z < 2.4) return;
         // fade out as it passes the walker, so near boxes never flood the screen
-        ctx.globalAlpha = clamp((o.z - 1.9) / 1.2, 0, 1);
+        ctx.globalAlpha = clamp((o.z - 2.4) / 2.4, 0, 1);
         const k = base[2];
         const remembered = !o.seen && o.mem;
         const col = o.seen ? sevColor(o.z) : remembered ? COL.amber : "160,180,200";
@@ -637,6 +559,53 @@
     const max = parseFloat(bars.dataset.max);
     $$("i[data-v]", bars).forEach((i) => i.style.setProperty("--w", (parseFloat(i.dataset.v) / max).toFixed(4)));
   });
+
+  /* ------------------------------------------------------------ rig: connectors from real box edges */
+  const rigMap = $(".rig-map"), rigSvg = $(".rig-lines");
+  if (rigMap && rigSvg) {
+    const NS = "http://www.w3.org/2000/svg";
+    const drawRig = () => {
+      rigSvg.innerHTML = "";
+      if (getComputedStyle(rigSvg).display === "none") return;
+      const base = rigMap.getBoundingClientRect();
+      const box = (sel) => { const r = $(sel, rigMap).getBoundingClientRect(); return { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, h: r.height }; };
+      const phone = box(".d-phone"), esp = box(".d-esp"), lap = box(".d-laptop"), ear = box(".d-ear");
+      rigSvg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
+      const elbow = (x1, y1, x2, y2, mx, r = 12) => {
+        if (Math.abs(y2 - y1) < 1) return `M${x1} ${y1} H${x2}`;
+        const rr = Math.min(r, Math.abs(y2 - y1) / 2);
+        const dy = Math.sign(y2 - y1) * rr;
+        return `M${x1} ${y1} H${mx - rr} Q${mx} ${y1} ${mx} ${y1 + dy} V${y2 - dy} Q${mx} ${y2} ${mx + rr} ${y2} H${x2}`;
+      };
+      const pY = phone.t + phone.h / 2, eY = esp.t + esp.h / 2;
+      const lIn1 = lap.t + lap.h * 0.32, lIn2 = lap.t + lap.h * 0.68, lOut = lap.t + lap.h / 2, earIn = ear.t + ear.h / 2;
+      const midA = phone.r + (lap.l - phone.r) * 0.42, midB = esp.r + (lap.l - esp.r) * 0.62;
+      const links = [
+        { d: elbow(phone.r, pY, lap.l, lIn1, midA), cls: "", dur: 1.8, pts: [[phone.r, pY], [lap.l, lIn1]] },
+        { d: elbow(esp.r, eY, lap.l, lIn2, midB), cls: "v", dur: 2.2, pts: [[esp.r, eY], [lap.l, lIn2]] },
+        { d: elbow(lap.r, lOut, ear.l, earIn, lap.r + (ear.l - lap.r) / 2), cls: "a", dur: 1.3, pts: [[lap.r, lOut], [ear.l, earIn]] },
+      ];
+      links.forEach((k, i) => {
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", k.d); path.setAttribute("id", `rig-l${i}`);
+        rigSvg.appendChild(path);
+        k.pts.forEach(([x, y]) => {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("class", "end"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 4);
+          rigSvg.appendChild(c);
+        });
+        if (!reduce) {
+          const dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("r", 5); dot.setAttribute("class", `pkt ${k.cls}`);
+          dot.innerHTML = `<animateMotion dur="${k.dur}s" repeatCount="indefinite"><mpath href="#rig-l${i}"/></animateMotion>`;
+          rigSvg.appendChild(dot);
+        }
+      });
+    };
+    drawRig();
+    if (document.fonts) document.fonts.ready.then(drawRig);
+    new ResizeObserver(drawRig).observe(rigMap);
+  }
 
   /* ------------------------------------------------------------ loop-closure path */
   const lp = $(".lp-path"), ld = $(".lp-dot");
