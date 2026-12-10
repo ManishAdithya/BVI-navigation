@@ -66,20 +66,31 @@
     };
     requestAnimationFrame(step);
   };
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const el = en.target;
-      el.classList.add("in");
-      if (el.classList.contains("rv")) {
-        const d = parseFloat(getComputedStyle(el).getPropertyValue("--rd")) || 0;
-        setTimeout(() => el.classList.add("settled"), reduce ? 0 : d + 1150);
-      }
-      $$("[data-count]", el).forEach(countUp);
-      io.unobserve(el);
+  // Reveal by position, not IntersectionObserver: the scan reveal starts fully clipped,
+  // and Chrome treats a fully clipped target as never intersecting.
+  const reveal = (el) => {
+    el.classList.add("in");
+    if (el.classList.contains("rv")) {
+      const d = parseFloat(getComputedStyle(el).getPropertyValue("--rd")) || 0;
+      setTimeout(() => el.classList.add("settled"), reduce ? 0 : d + 1150);
+    }
+    $$("[data-count]", el).forEach(countUp);
+  };
+  const pending = new Set($$(".rv, .sec-head, .focus, .chart"));
+  let revealQueued = false;
+  const checkReveal = () => {
+    revealQueued = false;
+    const line = innerHeight * 0.9;
+    pending.forEach((el) => {
+      if (el.getBoundingClientRect().top < line) { pending.delete(el); reveal(el); }
     });
-  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-  $$(".rv, .sec-head, .focus, .chart").forEach((el) => io.observe(el));
+  };
+  const queueReveal = () => { if (!revealQueued) { revealQueued = true; requestAnimationFrame(checkReveal); } };
+  window.addEventListener("scroll", queueReveal, { passive: true });
+  window.addEventListener("resize", queueReveal);
+  window.addEventListener("load", queueReveal);
+  checkReveal();
+  setInterval(() => { if (pending.size) checkReveal(); }, 700); // also catches anchor jumps while frames are throttled
   // hero metrics count once the loader is gone
   const heroCounts = () => $$(".hero-metrics [data-count]").forEach(countUp);
   if (body.classList.contains("ready")) heroCounts();
