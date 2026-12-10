@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round">
+  <title>BeyondVision</title>
+  <!-- upper eyelid: sight -->
+  <path d="M5 34 Q32 4 59 34" stroke="#00E5FF" stroke-width="5"/>
+  <!-- pupil -->
+  <circle cx="32" cy="34" r="6.5" fill="#00E5FF"/>
+  <!-- lower half becomes sound: sight turned into hearing -->
+  <path d="M44.2 38.4 A13 13 0 0 1 19.8 38.4" stroke="#00E5FF" stroke-width="4"/>
+  <path d="M50.8 40.8 A20 20 0 0 1 13.2 40.8" stroke="#00E5FF" stroke-width="3.5" opacity=".6"/>
+  <path d="M57.4 43.2 A27 27 0 0 1 6.6 43.2" stroke="#00E5FF" stroke-width="3" opacity=".3"/>
+</svg>
